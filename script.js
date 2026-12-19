@@ -266,11 +266,11 @@ const defaultBooks = [
 ];
 
 // Завантаження збережених даних з localStorage
-let books = JSON.parse(localStorage.getItem('nightReadBooks_v3')) || defaultBooks;
+let books = JSON.parse(localStorage.getItem('nightReadBooks_v4')) || defaultBooks;
 let currentBookId = null;
 
 function saveBooks() {
-    localStorage.setItem('nightReadBooks_v3', JSON.stringify(books));
+    localStorage.setItem('nightReadBooks_v4', JSON.stringify(books));
 }
 
 function getAverageRating(book) {
