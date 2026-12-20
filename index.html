@@ -40,7 +40,7 @@
                 <div class="filter-group">
                     <label for="genreFilter">Жанр літератури</label>
                     <select id="genreFilter" onchange="renderBooks()">
-                        <option value="all">Усі жанри</option>
+                        <option value="all">Усі жанри (20)</option>
                         <option value="Трилер">Трилер / Детектив</option>
                         <option value="Фантастика">Наукова фантастика</option>
                         <option value="Фентезі">Фентезі / Містика</option>
@@ -74,8 +74,11 @@
             <aside class="planner-box">
                 <h3>📅 План читання</h3>
                 <div class="filter-group">
-                    <label for="planBookSelect">Оберіть книгу</label>
-                    <select id="planBookSelect"></select>
+                    <div class="filter-group">
+                            <label for="planBookInput">Оберіть книгу</label>
+                            <input type="text" id="planBookInput" list="planBookList" placeholder="Почніть вводити назву..." autocomplete="off">
+                            <datalist id="planBookList"></datalist>
+                    </div
                 </div>
                 <div class="filter-group">
                     <label for="reading-date">Дата читання</label>
@@ -91,7 +94,7 @@
             <section class="section-view active">
                 <div class="page-header">
                     <h1>Що почитати сьогодні ввечері?</h1>
-                    <p>Обирай серед рекомендованих книг за настроєм та вільним часом. Натисни на будь-яку картку книги, щоб прочитати повну анотацію та залишити анонімну оцінку.</p>
+                    <p>Обирай серед 20 рекомендованих книг за настроєм та вільним часом. Натисни на будь-яку картку книги, щоб прочитати повну анотацію та залишити анонімну оцінку.</p>
                 </div>
                 <div class="books-grid" id="booksGrid"></div>
             </section>
