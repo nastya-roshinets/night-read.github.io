@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NightRead — Топ-10 книг 2026</title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-box">
+            <img src="logo.png" alt="NightRead">
+            <div>
+                <span class="logo-title">NightRead</span>
+                <span class="logo-subtitle">Рекомендації на вечір</span>
+            </div>
+        </a>
+
+        <nav>
+            <a href="index.html" class="nav-btn">Головна</a>
+            <a href="top.html" class="nav-btn active">Топ-10 книг 2026</a>
+            <a href="about.html" class="nav-btn">Про проєкт</a>
+        </nav>
+
+        <div class="search-box">
+            <input type="text" placeholder="Пошук на головній..." onfocus="window.location.href='index.html'">
+        </div>
+    </header>
+
+    <div class="container">
+        <main>
+            <section class="section-view active">
+                <div class="page-header">
+                    <h1>Топ-10 книг 2026 року за незалежним рейтингом</h1>
+                    <p>Рейтинг оновлюється автоматично на основі анонімних оцінок читачів порталу.</p>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Обкладинка</th>
+                                <th>Назва книги</th>
+                                <th>Автор</th>
+                                <th>Жанр</th>
+                                <th>Час читання</th>
+                                <th>Голосів</th>
+                                <th>Середній бал</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальне вікно книги (щоб можна було відкривати прямо з таблиці) -->
+    <div class="modal-overlay" id="bookModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModalDirect()">&times;</button>
+            
+            <div class="modal-top-grid">
+                <img id="modalCover" src="" alt="Обкладинка книги" class="modal-cover-img">
+                <div>
+                    <h2 id="modalTitle">Назва книги</h2>
+                    <p id="modalAuthor" class="modal-author">Автор</p>
+                    
+                    <div class="modal-tags">
+                        <span class="tag" id="modalGenre">Жанр</span>
+                        <span class="tag" id="modalTime">Час</span>
+                        <span class="tag" id="modalRating">★ 5.0</span>
+                    </div>
+
+                    <div class="modal-annotation-block">
+                        <h4>Анотація:</h4>
+                        <p id="modalFullDesc" class="modal-desc">Повний опис книги...</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="review-form" onsubmit="submitReview(event)">
+                <h4>Оцінити цю книгу анонімно</h4>
+                <div class="form-row">
+                    <label for="userScore">Ваша оцінка (від 1 до 5):</label>
+                    <select id="userScore" required>
+                        <option value="5">★★★★★ (5 — Чудова книга на вечір)</option>
+                        <option value="4">★★★★☆ (4 — Варто почитати)</option>
+                        <option value="3">★★★☆☆ (3 — Нормально, на один раз)</option>
+                        <option value="2">★★☆☆☆ (2 — Слабкувато)</option>
+                        <option value="1">★☆☆☆☆ (1 — Не рекомендую)</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="userComment">Коротке враження (необов'язково):</label>
+                    <textarea id="userComment" rows="2" placeholder="Напишіть, чим сподобалась або не сподобалась книга..."></textarea>
+                </div>
+                <button type="submit" class="btn-open">Опублікувати оцінку</button>
+            </form>
+
+            <div class="reviews-list">
+                <h4>Анонімні відгуки читачів (<span id="reviewsCount">0</span>):</h4>
+                <div id="modalReviewsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-socials">
+            <span>Слідкуйте за нами:</span>
+            <div class="social-buttons">
+                <a href="https://facebook.com" target="_blank" class="social-btn" title="Перейти на Facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="https://twitter.com" target="_blank" class="social-btn" title="Перейти на Twitter"><i class="fab fa-x-twitter"></i> Twitter</a>
+                <a href="https://instagram.com" target="_blank" class="social-btn" title="Перейти на Instagram"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="https://pinterest.com" target="_blank" class="social-btn" title="Перейти на Pinterest"><i class="fab fa-pinterest-p"></i> Pinterest</a>
+            </div>
+        </div>
+        <p>© 2026 NightRead — Освітній проєкт. Всі права захищені.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
