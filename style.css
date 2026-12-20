@@ -74,22 +74,29 @@ nav {
 .nav-btn {
     background: transparent;
     border: 1px solid transparent;
-    color: var(--text-main);
+    color: var(--text-muted);
     padding: 8px 16px;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 0.95rem;
-    transition: 0.2s;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s ease;
 }
 
 .nav-btn:hover {
-    border-color: var(--border-color);
-    background-color: rgba(115, 46, 46, 0.3);
+    color: var(--text-main);
+    background: radial-gradient(ellipse at center, rgba(166, 33, 33, 0.4) 0%, transparent 72%);
+    text-decoration: none;
 }
 
 .nav-btn.active {
-    background-color: var(--accent);
-    font-weight: bold;
+    color: #ffffff;
+    font-weight: 600;
+    background-color: rgba(166, 33, 33, 0.35);
+    border-color: rgba(166, 33, 33, 0.8);
+    text-decoration: none;
 }
 
 .search-box input {
@@ -117,10 +124,18 @@ nav {
     gap: 25px;
 }
 
-/* Ліва бічна панель (Фільтри) */
-aside {
+/* Ліва колонка з двома окремими блоками */
+.sidebar-col {
     width: 260px;
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Ліва бічна панель (Фільтри та Планувальник) */
+aside {
+    width: 100%;
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 10px;
@@ -437,7 +452,260 @@ tr:hover {
     margin-right: auto;
 }
 
-/* Модальне вікно (Повна сторінка книги) */
+/* Стилі для Лабораторної №4 */
+.lab4-card {
+    margin-top: 20px;
+}
+
+/* Стилі тільки для заголовків галереї та слайдерів */
+.lab4-card h3:not(.ui-accordion-header) {
+    color: var(--text-main);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-align: center;
+    margin: 48px auto 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    max-width: 720px;
+}
+
+.lab4-card h2 + h3:not(.ui-accordion-header) {
+    margin-top: 16px;
+}
+
+/* Акордеон */
+#faq-accordion {
+    max-width: 720px;
+    margin: 16px 0 0;
+}
+
+.ui-accordion .ui-accordion-header {
+    background: var(--bg-main) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px;
+    margin-top: 6px;
+    font-family: inherit;
+    text-align: left !important;
+    max-width: 100% !important;
+}
+
+.ui-accordion .ui-accordion-header-active {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+}
+
+.ui-accordion .ui-accordion-content {
+    background: rgba(13, 13, 13, 0.7) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--border-color) !important;
+    border-top: none !important;
+}
+
+.ui-datepicker {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+.ui-datepicker-header {
+    background: var(--bg-main) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+.ui-datepicker td a {
+    background: var(--bg-main) !important;
+    color: var(--text-main) !important;
+    border: 1px solid transparent !important;
+    text-align: center;
+}
+
+.ui-datepicker td a:hover,
+.ui-datepicker td a.ui-state-active {
+    background: var(--accent) !important;
+}
+
+/* Інформери */
+.informers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+    margin-top: 12px;
+}
+
+.informer-box {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+}
+
+.informer-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.informer-value {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+.informer-sub, .informer-rates {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* UniteGallery */
+#photo-gallery {
+    margin: 12px auto 0 !important;
+    max-width: 720px; 
+}
+
+#photo-gallery .ug-tiles-wrapper {
+    margin: 12 auto !important;
+}
+
+#photo-slider {
+    margin: 12px auto 0 !important;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Відеослайдер */
+.video-slider-wrap {
+    max-width: 720px;
+    width: 100%;
+    margin: 14px auto 0;
+}
+
+.video-slide {
+    display: none;
+    position: relative;
+    padding-bottom: 56.25%; /* Формат 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    background: var(--bg-main);
+}
+
+.video-slide.active {
+    display: block;
+}
+
+.video-slide iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+/* Планувальник читання  */
+.planner-box {
+    margin-top: 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.planner-box input[type="text"] {
+    width: 100%;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+}
+
+.plan-list {
+    list-style: none;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.plan-empty {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 8px 0;
+}
+
+.plan-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.plan-info {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.plan-info:hover .plan-title {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.plan-date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.plan-title {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.plan-del {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.plan-del:hover {
+    color: #fff;
+    background-color: var(--accent);
+}
+
+/* Модальне вікно */
 .modal-overlay {
     display: none;
     position: fixed;
@@ -586,21 +854,74 @@ tr:hover {
     margin-bottom: 4px;
 }
 
-/* Підвал */
+/* Підвал та соцмережі на всіх сторінках */
 footer {
     background-color: var(--bg-card);
     border-top: 1px solid var(--border-color);
     text-align: center;
-    padding: 15px;
+    padding: 20px 15px;
     font-size: 0.85rem;
     color: var(--text-muted);
     margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-socials {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-socials > span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+}
+
+.social-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 0;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-main);
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.social-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+footer .social-btn i {
+    font-family: "Font Awesome 6 Brands" !important;
+    font-weight: 400 !important;
+    display: inline-block;
 }
 
 @media (max-width: 768px) {
     .container {
         flex-direction: column;
     }
+    .sidebar-col,
     aside {
         width: 100%;
     }
