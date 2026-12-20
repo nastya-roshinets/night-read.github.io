@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NightRead — Про проєкт</title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/unitegallery/1.7.40/css/unite-gallery.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-box">
+            <img src="logo.png" alt="NightRead">
+            <div>
+                <span class="logo-title">NightRead</span>
+                <span class="logo-subtitle">Рекомендації на вечір</span>
+            </div>
+        </a>
+
+        <nav>
+            <a href="index.html" class="nav-btn">Головна</a>
+            <a href="top.html" class="nav-btn">Топ-10 книг 2026</a>
+            <a href="about.html" class="nav-btn active">Про проєкт</a>
+        </nav>
+
+        <div class="search-box">
+            <input type="text" placeholder="Пошук на головній..." onfocus="window.location.href='index.html'">
+        </div>
+    </header>
+
+    <div class="container">
+        <main>
+            <section class="section-view active">
+                <div class="about-hero">
+                    <div class="about-logo-glow">
+                        <img src="logo.png" alt="Логотип NightRead" width="110" height="110">
+                    </div>
+                    <h2 class="about-brand-title">NightRead</h2>
+                    <p class="about-brand-tagline">Твій затишний простір для вечірнього читання</p>
+                </div>
+            
+                <div class="about-card">
+                    <h2>Про портал NightRead</h2>
+                    <p><strong>NightRead</strong> — це незалежний рекомендаційний сервіс для тих, хто шукає цікаву книгу на вечір без нав'язливої реклами та проплачених рецензій.</p>
+                    <p>Ми не продаємо електронні версії та не є онлайн-бібліотекою. Наша мета — допомогти вам обрати ідеальну історію під ваш вільний час та настрій.</p>
+                    <h2>Принципи нашої платформи:</h2>
+                    <ul>
+                        <li><strong>Повна анонімність:</strong> для виставлення оцінки не потрібна реєстрація чи прив'язка соцмереж.</li>
+                        <li><strong>Фокус на часі:</strong> кожна книга має орієнтовний час прочитання, щоб ви знали, чи встигнете дочитати її за один вечір.</li>
+                        <li><strong>Відкритість:</strong> кожен відгук миттєво впливає на загальний бал книги у таблиці лідерів 2026 року.</li>
+                    </ul>
+                </div>
+
+                <div class="lab4-section">
+                    <div class="about-card lab4-card">
+                        <h2>Часті питання </h2>
+                        <div id="faq-accordion">
+                            <h3>Як обрати книгу на вечір?</h3>
+                            <div><p>Скористайтеся фільтрами за жанром та часом читання на головній сторінці або відкрийте «Топ-10 книг 2026».</p></div>
+                            <h3>Чи потрібна реєстрація для оцінювання?</h3>
+                            <div><p>Ні, ви можете анонімно поставити оцінку та залишити відгук прямо в картці будь-якої книги.</p></div>
+                            <h3>Чи можна запланувати дату читання?</h3>
+                            <div><p>Так, у лівій панелі «План читання» на головній сторінці оберіть книгу та зручну дату в календарі (віджет jQuery UI Datepicker).</p></div>
+                        </div>
+                    </div>
+
+                    <div class="about-card lab4-card">
+                        <h2>Атмосфера вечірнього читання</h2>
+
+                        <h3>Фотогалерея</h3>
+                        <div id="photo-gallery" style="display:none;">
+                            <img alt="Фото 1" src="https://images.unsplash.com/photo-1633406096603-eba2e8c221b3?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" data-image="https://images.unsplash.com/photo-1633406096603-eba2e8c221b3?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+                            <img alt="Фото 2" src="https://images.unsplash.com/photo-1610116306796-6fea9f4fae38?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" data-image="https://images.unsplash.com/photo-1610116306796-6fea9f4fae38?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+                            <img alt="Фото 3" src="https://images.unsplash.com/photo-1630343710506-89f8b9f21d31?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" data-image="https://images.unsplash.com/photo-1630343710506-89f8b9f21d31?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+                            <img alt="Фото 4" src="https://images.unsplash.com/photo-1697029749544-ffa7f15f9dd0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" data-image="https://images.unsplash.com/photo-1697029749544-ffa7f15f9dd0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+                        </div>
+
+                        <h3 style="margin-top:24px;">Слайдер фотографій</h3>
+                        <div id="photo-slider" style="display:none;">
+                            <img alt="Фото 1" src="https://images.unsplash.com/photo-1519060825752-c4832f2d400a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" data-image="https://images.unsplash.com/photo-1519060825752-c4832f2d400a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+                            <img alt="Фото 2" src="https://images.unsplash.com/photo-1773064525085-304ec4787e5a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" data-image="https://images.unsplash.com/photo-1773064525085-304ec4787e5a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+                            <img alt="Фото 3" src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800" data-image="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=1000">
+                        </div>
+
+                        <h3 style="margin-top:24px;">Відеоатмосфера для читання</h3>
+                        <div class="video-slider-wrap">
+                            <div class="video-slide active">
+                                <iframe src="https://www.youtube.com/embed/fj_MPOI80nM" title="Відео 1" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-slide">
+                                <iframe src="https://www.youtube.com/embed/HPyu0PGqGkU" title="Відео 2" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-slide">
+                                <iframe src="https://www.youtube.com/embed/9SS219XlZY8" title="Відео 3" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-nav">
+                                <button type="button" class="btn-open" onclick="changeVideo(-1)">← Попереднє</button>
+                                <button type="button" class="btn-open" onclick="changeVideo(1)">Наступне →</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-card lab4-card">
+                        <h2>Інформери</h2>
+                        <div class="informers-grid">
+                            <div class="informer-box">
+                                <div class="informer-label">⏰ Точний час</div>
+                                <div id="live-clock" class="informer-value">--:--:--</div>
+                                <div id="live-date" class="informer-sub">Завантаження...</div>
+                            </div>
+                            <div class="informer-box">
+                                <div class="informer-label">🌤 Погода в Ужгороді</div>
+                                <div id="uzhhorod-weather" class="informer-value">...</div>
+                                <div id="uzhhorod-weather-desc" class="informer-sub">Оновлення...</div>
+                            </div>
+                            <div class="informer-box">
+                                <div class="informer-label">💱 Курс валют (НБУ)</div>
+                                <div id="currency-rates" class="informer-rates">Завантаження...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-socials">
+            <span>Слідкуйте за нами:</span>
+            <div class="social-buttons">
+                <a href="https://facebook.com" target="_blank" class="social-btn" title="Перейти на Facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="https://twitter.com" target="_blank" class="social-btn" title="Перейти на Twitter"><i class="fab fa-x-twitter"></i> Twitter</a>
+                <a href="https://instagram.com" target="_blank" class="social-btn" title="Перейти на Instagram"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="https://pinterest.com" target="_blank" class="social-btn" title="Перейти на Pinterest"><i class="fab fa-pinterest-p"></i> Pinterest</a>
+            </div>
+        </div>
+        <p>© 2026 NightRead — Освітній проєкт. Всі права захищені.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/unitegallery/1.7.40/js/unitegallery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/unitegallery/1.7.40/themes/tiles/ug-theme-tiles.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/unitegallery/1.7.40/themes/slider/ug-theme-slider.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
